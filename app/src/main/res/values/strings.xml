@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">VyaparKhata</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_stock">Stock</string>
+    <string name="nav_staff">Staff</string>
+    <string name="nav_khata">Khata</string>
+    <string name="nav_gst_eway">GST &amp; E-Way</string>
+    <string name="sign_in_with_google">Sign in with Google</string>
+    <string name="sign_out">Sign Out</string>
+</resources>

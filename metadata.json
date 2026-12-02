@@ -1,0 +1,6 @@
+{
+  "name": "VyaparKhata",
+  "description": "All-in-one business suite for inventory stock management, staff attendance, salary & overtime calculation, GST calculator, E-Way bill generator, Khata Book ledger, and WhatsApp notifications.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

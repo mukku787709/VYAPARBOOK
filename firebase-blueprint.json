@@ -1,0 +1,177 @@
+{
+  "entities": {
+    "BusinessProfile": {
+      "title": "BusinessProfile",
+      "description": "Owner business settings and GSTIN profile.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owner." },
+        "businessName": { "type": "string", "description": "Display name of the business." },
+        "gstin": { "type": "string", "description": "Optional 15-character GSTIN." },
+        "phone": { "type": "string", "description": "Owner WhatsApp/contact phone." },
+        "stateName": { "type": "string", "description": "Home state for GST calculations." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on create." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update." }
+      },
+      "required": ["userId", "businessName", "createdAt", "updatedAt"]
+    },
+    "InventoryItem": {
+      "title": "InventoryItem",
+      "description": "Stock item with HSN, GST rate, cost/selling prices, and reorder level.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "sku": { "type": "string" },
+        "category": { "type": "string" },
+        "hsnCode": { "type": "string" },
+        "unit": { "type": "string" },
+        "quantity": { "type": "integer" },
+        "minStockLevel": { "type": "integer" },
+        "costPrice": { "type": "number" },
+        "sellingPrice": { "type": "number" },
+        "gstRate": { "type": "number" },
+        "supplierPhone": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "category", "unit", "quantity", "minStockLevel", "costPrice", "sellingPrice", "gstRate", "createdAt", "updatedAt"]
+    },
+    "StaffMember": {
+      "title": "StaffMember",
+      "description": "Employee profile for attendance marksheet and salary/overtime calculation.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "phone": { "type": "string" },
+        "role": { "type": "string" },
+        "monthlySalary": { "type": "number" },
+        "workingDaysPerMonth": { "type": "integer" },
+        "standardHoursPerDay": { "type": "number" },
+        "overtimeRatePerHour": { "type": "number" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "role", "monthlySalary", "workingDaysPerMonth", "standardHoursPerDay", "overtimeRatePerHour", "active", "createdAt", "updatedAt"]
+    },
+    "AttendanceRecord": {
+      "title": "AttendanceRecord",
+      "description": "Daily attendance status and overtime hours for a staff member.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "staffId": { "type": "string" },
+        "staffName": { "type": "string" },
+        "dateKey": { "type": "string", "description": "YYYY-MM-DD" },
+        "monthKey": { "type": "string", "description": "YYYY-MM" },
+        "status": { "type": "string", "enum": ["PRESENT", "HALF_DAY", "ABSENT", "LEAVE"] },
+        "overtimeHours": { "type": "number" },
+        "note": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "staffId", "staffName", "dateKey", "monthKey", "status", "overtimeHours", "createdAt", "updatedAt"]
+    },
+    "KhataParty": {
+      "title": "KhataParty",
+      "description": "Customer or supplier credit/debit ledger account.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "phone": { "type": "string" },
+        "partyType": { "type": "string", "enum": ["CUSTOMER", "SUPPLIER"] },
+        "totalGiven": { "type": "number" },
+        "totalGot": { "type": "number" },
+        "note": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "partyType", "totalGiven", "totalGot", "createdAt", "updatedAt"]
+    },
+    "KhataEntry": {
+      "title": "KhataEntry",
+      "description": "Individual You Gave / You Got ledger transaction for a KhataParty.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "partyId": { "type": "string" },
+        "partyName": { "type": "string" },
+        "entryType": { "type": "string", "enum": ["GAVE", "GOT"] },
+        "amount": { "type": "number" },
+        "note": { "type": "string" },
+        "dateKey": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "partyId", "partyName", "entryType", "amount", "dateKey", "createdAt", "updatedAt"]
+    },
+    "EWayBill": {
+      "title": "EWayBill",
+      "description": "Generated GST E-Way Bill dispatch record.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "billNumber": { "type": "string" },
+        "invoiceNumber": { "type": "string" },
+        "invoiceDate": { "type": "string" },
+        "supplierName": { "type": "string" },
+        "supplierGstin": { "type": "string" },
+        "recipientName": { "type": "string" },
+        "recipientGstin": { "type": "string" },
+        "recipientPhone": { "type": "string" },
+        "fromPlace": { "type": "string" },
+        "toPlace": { "type": "string" },
+        "distanceKm": { "type": "integer" },
+        "transportMode": { "type": "string", "enum": ["ROAD", "RAIL", "AIR", "SHIP"] },
+        "vehicleNumber": { "type": "string" },
+        "hsnCode": { "type": "string" },
+        "itemDescription": { "type": "string" },
+        "quantity": { "type": "integer" },
+        "supplyType": { "type": "string", "enum": ["INTRA", "INTER"] },
+        "taxableValue": { "type": "number" },
+        "gstRate": { "type": "number" },
+        "cgstAmount": { "type": "number" },
+        "sgstAmount": { "type": "number" },
+        "igstAmount": { "type": "number" },
+        "totalValue": { "type": "number" },
+        "status": { "type": "string", "enum": ["GENERATED", "IN_TRANSIT", "DELIVERED", "CANCELLED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "billNumber", "invoiceNumber", "invoiceDate", "supplierName", "recipientName", "fromPlace", "toPlace", "distanceKm", "transportMode", "itemDescription", "quantity", "supplyType", "taxableValue", "gstRate", "cgstAmount", "sgstAmount", "igstAmount", "totalValue", "status", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/BusinessProfile" },
+      "description": "Business owner profile settings."
+    },
+    "/users/{userId}/inventory/{itemId}": {
+      "schema": { "$ref": "#/entities/InventoryItem" },
+      "description": "Stock items owned by the signed-in user."
+    },
+    "/users/{userId}/staff/{staffId}": {
+      "schema": { "$ref": "#/entities/StaffMember" },
+      "description": "Staff roster owned by the signed-in user."
+    },
+    "/users/{userId}/attendance/{recordId}": {
+      "schema": { "$ref": "#/entities/AttendanceRecord" },
+      "description": "Daily attendance and overtime logs owned by the signed-in user."
+    },
+    "/users/{userId}/khata_parties/{partyId}": {
+      "schema": { "$ref": "#/entities/KhataParty" },
+      "description": "Customer and supplier ledger accounts owned by the signed-in user."
+    },
+    "/users/{userId}/khata_entries/{entryId}": {
+      "schema": { "$ref": "#/entities/KhataEntry" },
+      "description": "Credit and debit transactions under user's Khata Book."
+    },
+    "/users/{userId}/eway_bills/{billId}": {
+      "schema": { "$ref": "#/entities/EWayBill" },
+      "description": "Generated E-Way bills owned by the signed-in user."
+    }
+  }
+}
